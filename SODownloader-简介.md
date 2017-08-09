@@ -1,5 +1,3 @@
-# SODownloader 
-
 SODownloader 是基于 AFNetwroking 3.x 进行封装的下载工具，可以让你很方便地在 iOS 项目中国年集成文件下载功能。
 
 SODownloader 支持断点续传、后台下载，你可以对下载进度、下载速度、下载状态、下载队列进行 KVO 观察，支持同时下载多个文件并指定可同时下载数量；由于是基于 AFNetworking 进行封装的，所以还支持 AFNetworking 自带的比如请求头自定义、下载文件 MIME Type 检查；但我觉得最主要的还是使用起来特别简单。
