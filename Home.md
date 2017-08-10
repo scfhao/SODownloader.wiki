@@ -14,6 +14,10 @@ SODownloader 支持 CocoaPods，仅需在您项目的 Podfile 中添加下面的
 pod "SODownloader"
 ```
 
+## 用法
+
+可以在这里查看 SODownloader 的[用法介绍](https://github.com/scfhao/SODownloader/wiki/SODownloader-使用介绍)。
+
 ## 来由
 
 做过几次下载功能后，感觉下载可以走一个通用的逻辑，于是在 2016 年中优化项目中的下载功能时，在 AFNetworking 的基础上，把下载用的功能封装了起来，这就是 SODownloader。在稍后的这一年里，一直在断断续续对它进行修改，最近又简化（删减）了一次下载控制的调用方法后，感觉 SODownloader 提供的 API 可以固定下来了，所以就打了个 0.1.0 的 Tag，然后就通过 CocoaPods 发布出来了。
