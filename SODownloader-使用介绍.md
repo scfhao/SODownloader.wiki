@@ -13,7 +13,7 @@
 
 ## 创建 SODownloader 对象
 
-SODownloader 对象可以创建成全局的对象，这样你可以在不同的界面中访问它。如果下载多种类型的文件，建议为每一类创建一个 SODownloader 对象，这样其下载列表中就都是同一个类型的对象了。创建 SODownloader 对象时最后一个 Block 参数为下载完成后的处理，参照[下载完成后的处理](https://github.com/scfhao/SODownloader/wiki/SODownloader-使用介绍/#下载完成后的处理)。
+SODownloader 对象可以创建成全局的对象，这样你可以在不同的界面中访问它。如果下载多种类型的文件，建议为每一类创建一个 SODownloader 对象，这样其下载列表中就都是同一个类型的对象了。创建 SODownloader 对象时最后一个 Block 参数为下载完成后的处理，参照[下载完成后的处理](#下载完成后的处理)。
 
 ```
 - (instancetype)initWithIdentifier:(NSString *)identifier timeoutInterval:(NSTimeInterval)timeoutInterval completeBlock:(SODownloadCompleteBlock_t)completeBlock;
