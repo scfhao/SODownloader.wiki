@@ -16,7 +16,7 @@ pod "SODownloader"
 
 ## 用法
 
-[这里](https://github.com/scfhao/SODownloader/wiki/SODownloader-使用介绍)对 SODownloader 的使用方式进行了较为详细的介绍，示例工程中各处的中文注释也比较多。如果仍有使用方面的问题可以[邮件](mailto://scfhao@126.com)与我交流。
+[这里](https://github.com/scfhao/SODownloader/wiki/SODownloader-使用介绍)对 SODownloader 的使用方式进行了较为详细的介绍，示例工程中各处的中文注释也比较多。如果仍有使用方面的问题可以[邮件](mailto:scfhao@126.com)与我交流。
 
 ## 来由
 
