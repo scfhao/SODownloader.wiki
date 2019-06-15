@@ -23,5 +23,14 @@ NSDictionary *resumeInfo = [unarchiver decodeTopLevelObjectOfClasses:[NSSet setW
 这个问题表现在从后台回到前台后，界面中的下载进度条不走了，下载状态也不会变化了，刚接到这个反馈时，我还以为是自己代码出的问题，但是在之前的系统中明明没遇到过有这个问题，调试半天未果后就没再理会这个问题。后来网上搜了一下才发现这是系统的bug，目前别人提出的解决方案都是在应用回到前台后，先让下载任务暂停，然后再继续下载。我一向比较反感这类解决方案，未到最后时刻，绝不能做出这样的妥协。结合应用到了后台后，上面提到的代理方法会突然被调用若干次的现象，于是做了如下猜想：系统调用下载代理的方法写错时机了，本该在前台调用的写成了后台，说不定只要在应用进入前台后，发一条应用已进入后台的通知，系统以为自己进入后台，接着下载相关的代理方法被正常调用。今天尝试了一下，果然是可以，看来上面的猜想十之八九是成立的，于是就有了 SODownloader 关于该问题的解决方案：
 
 ```
-
+- (void)applicationDidBecomeActive:(NSNotification *)notification {
+    double systemVersion = [[UIDevice currentDevice].systemVersion doubleValue];
+    if (systemVersion >= 12.0) {
+        [[NSNotificationCenter defaultCenter]postNotificationName:UIApplicationDidEnterBackgroundNotification object:nil];
+    }
+}
 ```
+
+上述两个问题就描述完了，下面完全是闲话。
+
+在这里向反馈第二个问题的哥们道个歉，他反馈这个问题时期望我可以很快修复这个问题，结果我半个月后才修复，当我找到解决办法再去联系他时，他已经自行解决这个问题了。刚毕业的那几年，虽然感觉时间过得越来越快，但是属于自己的时间还是很多的，但至于现在的我，虽然不是996，但属于自己的时间却越来越少了，就像是身体被蜘蛛网缠上了，千丝万缕，千头万绪，而生活就是那只大蜘蛛，它还在持续不断的吐丝。。。（真不是为自己的拖延症找借口）
